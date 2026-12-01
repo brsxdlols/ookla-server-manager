@@ -1,0 +1,17 @@
+# Nunca versionar certificados, segredos, logs ou backups
+*.pem
+*.key
+*.p12
+*.pfx
+*.tar.gz
+*.tgz
+*.log
+*.pid
+*.sqlite*
+.env
+.env.*
+*.bak
+*.backup
+backup-*/
+ookla-backup*/
+__pycache__/
