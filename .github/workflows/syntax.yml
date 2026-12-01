@@ -1,0 +1,27 @@
+name: Bash syntax and safety checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n install.sh
+          bash -n manager.sh
+          bash -n backup.sh
+      - name: Basic content checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'BIN_SHA256=' install.sh
+          grep -Fq 'INSTALAR' install.sh
+          grep -Fq 'PENDENTE' manager.sh
+          grep -Fq 'sha256sum -c' backup.sh
