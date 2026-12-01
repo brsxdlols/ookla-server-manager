@@ -5,7 +5,7 @@ set -Eeuo pipefail
 export LC_ALL=C SYSTEMD_PAGER=cat
 umask 077
 
-readonly VERSION="5.0-beta.1"
+readonly INSTALLER_VERSION="5.0-beta.1"
 readonly ROOT="https://raw.githubusercontent.com/brsxdlols/ookla-server-manager"
 readonly REF="${OOKLA_REF:-main}"
 readonly DIR="/usr/local/src/ooklaserver"
@@ -37,7 +37,7 @@ if systemctl list-unit-files --no-legend 2>/dev/null | grep -Eq '^(ooklaserver|s
   die "Servico Ookla/Speedtest existente. Nao sobrescrever."
 fi
 
-printf '%s\n' "==================================================" " BRUNO FONTES - NETWORK CONSULTING" " OOKLA SERVER INSTALLER $VERSION" " INSTALACAO LIMPA - DEBIAN 12" "=================================================="
+printf '%s\n' "==================================================" " BRUNO FONTES - NETWORK CONSULTING" " OOKLA SERVER INSTALLER $INSTALLER_VERSION" " INSTALACAO LIMPA - DEBIAN 12" "=================================================="
 DOMAIN="${OOKLA_DOMAIN:-}"
 EMAIL="${OOKLA_EMAIL:-}"
 [[ -n "$DOMAIN" ]] || read -r -p "FQDN publico (ex.: teste.exemplo.com.br): " DOMAIN
@@ -213,9 +213,9 @@ systemctl is-active --quiet "$SERVICE" || die "Ookla nao ficou ativo; verifique 
 systemctl is-enabled --quiet "$SERVICE" || die "Ookla nao habilitado."
 for port in 5060 8080; do
   for proto in t u; do
-    ss -4 -H "-ln$proto" "( sport = :$port )" | grep -q OoklaServer || die "Socket IPv4 $proto/$port ausente."
+    ss -4 -H "-ln${proto}p" "( sport = :$port )" | grep -q OoklaServer || die "Socket IPv4 $proto/$port ausente."
     if [[ "$IPV6" == true ]]; then
-      ss -6 -H "-ln$proto" "( sport = :$port )" | grep -q OoklaServer || die "Socket IPv6 $proto/$port ausente."
+      ss -6 -H "-ln${proto}p" "( sport = :$port )" | grep -q OoklaServer || die "Socket IPv6 $proto/$port ausente."
     fi
   done
 done
